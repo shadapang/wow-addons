@@ -28,7 +28,7 @@ wow-addons/
 │   ├── check.js            Lua 语法检查
 │   ├── deploy.py           一键同步 addons/* → 游戏 AddOns 目录
 │   └── wow_monitor2.py     游戏内存 / 日志 / 崩溃监控
-├── docs/                   开发踩坑记录
+├── docs/                   开发文档（开发指南 / 踩坑记录 / 发布指南）
 └── README.md
 ```
 
@@ -79,6 +79,21 @@ node _tools/check.js addons/<插件名>/<插件名>.lua                      # �
 
 改代码前先让测试变红、改完再变绿（变异测试），避免写出「假绿」的测试。
 
+### 新插件开发
+
+照 [docs/addon-dev-guide.md](docs/addon-dev-guide.md) 走，那份指南把「开发完就有可视化设置界面」
+的完整 SOP 写死了：目录结构、`.toc` 模板、事件骨架、守卫写法、暴雪 `Settings` API 面板、
+坐骑类型 ID 映射表（含自行复查方法）、快捷键、仿真测试、提交前检查单。
+
+最小的起步路径：
+
+```bash
+mkdir -p addons/新插件名
+# 抄 docs/addon-dev-guide.md 第 1、2 节的 .toc 与骨架代码
+node _tools/check.js addons/新插件名/新插件名.lua   # 期望 SYNTAX_OK
+python _tools/package.py --addon 新插件名           # → dist/新插件名-<版本>.zip
+```
+
 ## 打发布包
 
 ```bash
@@ -90,6 +105,10 @@ CurseForge / Wago。版本号从 `.toc` 的 `## Version` 读，不用另外维�
 
 ## 文档
 
+- [docs/addon-dev-guide.md](docs/addon-dev-guide.md) —— **插件开发指南（新插件从这里开始）**。
+  目录约定、`.toc` 模板、事件骨架、守卫写法、暴雪 `Settings` 可视化设置面板、
+  坐骑类型 ID 映射表（按 12.1.5 客户端 DB2 核实 + 自行复查方法）、快捷键、仿真测试、
+  提交前检查单。
 - [docs/wow-api-pitfalls.md](docs/wow-api-pitfalls.md) —— WoW API 踩坑记录。
   里面每一个坑都是靠「在真实客户端里反复重试」才发现的，尤其是
   「调用了根本不存在的 API」这类只能靠离线仿真抓出来的问题。

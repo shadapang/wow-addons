@@ -3,6 +3,9 @@
 每个坑都是「代码看着完全正确，但游戏里就是不work」的那类问题。
 **不要凭记忆写 API 名字和参数位置，先查本机已装插件的源码或官方 wiki。**
 
+> 新插件从 [addon-dev-guide.md](addon-dev-guide.md) 开始；本文是它的「踩坑补充」，
+> 写代码遇到「明明对但就是不生效」时回来翻。
+
 ---
 
 ## 1. `C_MountJournal.SummonRandomFavoriteMount` 根本不存在
