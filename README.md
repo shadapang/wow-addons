@@ -50,6 +50,7 @@ wow-addons/
 │   ├── check.js            Lua 语法检查
 │   ├── deploy.py           一键同步 addons/* → 游戏 AddOns 目录
 │   ├── clean_backups.py    提交前自动清扫混入的历史备份文件
+│   ├── update_guard.py     第三方插件升级守门员（!Pig → whr 补丁体检）
 │   ├── pre-commit          git hook 模板（换机器时装到 .git/hooks/）
 │   └── wow_monitor2.py     游戏内存 / 日志 / 崩溃监控
 ├── docs/                   开发文档（开发指南 / 踩坑记录 / 发布指南）
@@ -71,6 +72,22 @@ wow-addons/
 > cp _tools/pre-commit .git/hooks/pre-commit
 > chmod +x .git/hooks/pre-commit
 > ```
+
+## !Pig 升级守门员（自研补丁不翻车）
+
+`whrRollGuard` / `whrBankFix` 是挂钩 `!Pig` 内部锚点的独立补丁。第三方一升级，
+锚点可能改名或消失。升级前后各跑一条命令，自动比对、坏了立刻告警：
+
+```bash
+python _tools/update_guard.py snapshot   # ① 升级前：拍锚点快照（存仓库外 _update_snapshots/）
+# 去插件管理器点「全部更新」……
+python _tools/update_guard.py check      # ② 升级后：体检，安全=0 / 高危=1
+python _tools/update_guard.py inspect    # 随时单看当前锚点状态
+```
+
+检查 4 处锚点（掷骰框名 `PIG_RollLsitUI`、崩溃点 `frame:Hide()`、银行按钮排右下锚点、
+`BagBank.lua` 提前 return）+ 两个补丁本体 md5。判据用文本特征不用行号，行号漂移不影响。
+若报高危，把 `check` 输出连同 `!Pig` 新版本号发给插件专员即可定位。
 
 ## 安装
 
