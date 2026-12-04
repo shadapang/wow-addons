@@ -49,10 +49,28 @@ wow-addons/
 │   ├── test_runtime.py     lupa + 全量 WoW API mock，离线跑真实 Lua 代码
 │   ├── check.js            Lua 语法检查
 │   ├── deploy.py           一键同步 addons/* → 游戏 AddOns 目录
+│   ├── clean_backups.py    提交前自动清扫混入的历史备份文件
+│   ├── pre-commit          git hook 模板（换机器时装到 .git/hooks/）
 │   └── wow_monitor2.py     游戏内存 / 日志 / 崩溃监控
 ├── docs/                   开发文档（开发指南 / 踩坑记录 / 发布指南）
 └── README.md
 ```
+
+## 历史备份自动清扫（不用手动清）
+
+集合仓 `addons/` 里若混入 `.bak` / `.orig` / `.pyc` / `.zip` / `*.pre-*` / `_backup_*` / `__pycache__`，
+**每次 git 提交前会自动把它们移到仓库外隔离区**——不进仓库、不混进发布包、也不污染游戏目录。
+
+- 隔离区：`E:/Agent/OfficeAce/_quarantine_backups/<时间戳>/`，保留原目录结构，误移可原样捞回（**移动不删除**）
+- 边界：只扫 `addons/`；游戏目录的 `.pre-*` 回滚点、仓库外完整备份目录一律不碰
+- 预览（不动手）：`python _tools/clean_backups.py`
+- 手动清理：`python _tools/clean_backups.py --apply`
+
+> **换机器 / 重新 clone 后要重装安检门**（`.git/hooks/` 不随仓库同步）：
+> ```bash
+> cp _tools/pre-commit .git/hooks/pre-commit
+> chmod +x .git/hooks/pre-commit
+> ```
 
 ## 安装
 

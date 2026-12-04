@@ -1,0 +1,12 @@
+#!/bin/sh
+# git pre-commit：提交前自动把集合仓 addons/ 里的历史备份文件移到仓库外隔离区。
+# 移动而非删除，误移可从 _quarantine_backups/<时间戳>/ 原样捞回。
+# 只扫 addons/，不碰游戏目录回滚点，也不碰仓库外完整备份。
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+cd "$REPO_ROOT" || exit 0
+if command -v python >/dev/null 2>&1; then
+    python _tools/clean_backups.py --apply --quiet
+    exit $?
+fi
+# python 不在 PATH 时不阻止提交，但也不会清扫
+exit 0
