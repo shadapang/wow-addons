@@ -1277,25 +1277,53 @@ function ns.ToggleHotkey(force)
 	return paused
 end
 
-local keyCapture
+-- 一键开关的快捷键：SecureActionButton + OverrideBinding。
+-- 为什么不用 OnKeyDown + SetPropagateKeyboardInput？
+--   10.1.5 起 SetPropagateKeyboardInput 被标记为 restricted，战斗中不允许 insecure 代码调用；
+--   一按 ALT+Z 就触发 ADDON_ACTION_BLOCKED（且 pcall 也挡不住安全系统报错）。
+--   安全按钮走硬件绑定，战斗中完全合法；OverrideBinding 优先级高于动作条，
+--   按 ALT+Z 不会再顺手放 Z 技能。
+local toggleBtn
+local boundKey
+local pendingBind = false
+
+local function ApplyHotkeyBinding()
+	if not toggleBtn then return end
+	if type(_G.InCombatLockdown) == "function" and _G.InCombatLockdown() then
+		pendingBind = true
+		return
+	end
+	pendingBind = false
+	if boundKey then
+		pcall(_G.ClearOverrideBindings, toggleBtn)
+		boundKey = nil
+	end
+	local combo = ParseCombo(db.hotkey)
+	if not combo then return end
+	local keyName = FormatCombo(combo)
+	local ok = pcall(_G.SetOverrideBindingClick, toggleBtn, true, keyName, "whrMountToggleButton")
+	if ok then boundKey = keyName end
+end
+ns.ApplyHotkeyBinding = ApplyHotkeyBinding
+
 function ns.SetupHotkey()
-	if keyCapture then return keyCapture end
+	if toggleBtn then return toggleBtn end
 	if type(_G.CreateFrame) ~= "function" or type(_G.UIParent) ~= "table" then return nil end
-	local ok, f = pcall(_G.CreateFrame, "Frame", "whrMountKeyCapture", _G.UIParent)
-	if not ok or type(f) ~= "table" then return nil end
-	-- 收键盘事件；未命中组合键时照常传给游戏（聊天框、动作条可用）
-	if type(f.EnableKeyboard) == "function" then pcall(f.EnableKeyboard, f, true) end
-	if type(f.SetPropagateKeyboardInput) == "function" then pcall(f.SetPropagateKeyboardInput, f, true) end
-	f:SetScript("OnKeyDown", function(self, key)
-		local hit = ComboMatches(key)
-		-- 命中组合键就把这次按键吞掉：ALT-Z 不该顺手把动作条上的 Z 技能也放出去
-		if type(self.SetPropagateKeyboardInput) == "function" then
-			pcall(self.SetPropagateKeyboardInput, self, not hit)
-		end
-		if hit then ns.ToggleHotkey() end
-	end)
-	keyCapture = f
-	return f
+	local ok, btn = pcall(_G.CreateFrame, "Button", "whrMountToggleButton", _G.UIParent, "SecureActionButtonTemplate")
+	if not ok or type(btn) ~= "table" then return nil end
+	btn:RegisterForClicks("AnyDown")
+	btn:SetAttribute("type", "macro")
+	btn:SetAttribute("macrotext", "/whrmount toggle")
+	btn:SetSize(1, 1)
+	btn:SetPoint("TOPLEFT", _G.UIParent, "TOPLEFT", -100, -100)
+	toggleBtn = btn
+	ApplyHotkeyBinding()
+	return btn
+end
+
+-- 脱战后补上战斗中未能应用的改键
+function ns.ApplyPendingHotkey()
+	if pendingBind then ApplyHotkeyBinding() end
 end
 
 ---------------------------------------------------------------------------
@@ -1460,6 +1488,7 @@ function ns.OnEvent(event, a1, a2, a3)
 		S.inCombat = false
 		S.lastCombatEnd = S.now      -- 硬性需求的计时起点
 		S.retime = nil
+		if type(ns.ApplyPendingHotkey) == "function" then ns.ApplyPendingHotkey() end
 	elseif event == "PLAYER_ENTERING_WORLD" or event == "PLAYER_ALIVE" or event == "PLAYER_UNGHOST" then
 		S.lastCombatEnd = S.now
 		ns.Probe(true)
@@ -1644,6 +1673,7 @@ function ns.Handler(line)
 		elseif rest == "off" or rest == "none" then
 			db.hotkey = "OFF"
 			S.hotkeyPaused = false
+			if type(ns.ApplyHotkeyBinding) == "function" then ns.ApplyHotkeyBinding() end
 			ns.Paint()
 			ns.Print("一键开关已禁用；仍可用 /whrmount on|off 管理。")
 		else
@@ -1653,6 +1683,7 @@ function ns.Handler(line)
 			else
 				db.hotkey = FormatCombo(combo)
 				S.hotkeyPaused = false
+				if type(ns.ApplyHotkeyBinding) == "function" then ns.ApplyHotkeyBinding() end
 				ns.Paint()
 				ns.Print("一键开关 = " .. db.hotkey .. "（临时暂停/恢复，不写死开关状态）")
 			end

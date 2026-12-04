@@ -142,7 +142,7 @@ local function BuildPanel()
 	Check("soundOnFail", "失败暂停时提示音", -434)
 	Check("debug", "后台诊断输出（被挡时刷屏）", -462)
 
-	Label("一键暂停/恢复按键（ALT-Z 或 ALT+Z；off=禁用；命中会吞掉该键）", 22, -498, "GameFontHighlightSmall")
+	Label("一键暂停/恢复按键（ALT-Z 或 ALT+Z；off=禁用；战斗中改键脱战后生效）", 22, -498, "GameFontHighlightSmall")
 	local hotkey = CreateFrame("EditBox", nil, panel, "InputBoxTemplate")
 	hotkey:SetSize(150, 24)
 	hotkey:SetPoint("TOPLEFT", 300, -494)
@@ -164,6 +164,8 @@ local function BuildPanel()
 				-- 走 FormatCombo 规范化：ALT+Z / alt-z 都存成 ALT-Z，避免原样存串导致匹配不上
 				db.hotkey = type(ns.FormatCombo) == "function" and ns.FormatCombo(combo) or s
 			end
+			-- 立即把新组合键重绑到安全按钮；战斗中会排队到脱战后自动应用
+			if type(ns.ApplyHotkeyBinding) == "function" then ns.ApplyHotkeyBinding() end
 		end
 		Refresh()
 	end)
