@@ -9,7 +9,8 @@
     python _tools/deploy.py --only AutoMountLite # 只部署某个插件
     python _tools/deploy.py --dry-run            # 只看会同步什么，不真写
 
-不复制：*.bak / *.pyc / __pycache__ / 隐藏文件。
+不复制：*.bak / *.orig / *.pre-* / _backup_* / *.pyc / __pycache__ / 隐藏文件。
+历史备份（.pre-*）绝不能部署进游戏目录：既会污染 AddOns，又可能覆盖玩家自己留的回滚点。
 复制后逐个文件做 md5 校验，源和目标不一致会报错退出（退出码 1）。
 """
 
@@ -23,7 +24,23 @@ DEFAULT_DEST = r"D:\World of Warcraft\_retail_\Interface\AddOns"
 ROOT = Path(__file__).resolve().parent.parent
 ADDONS_DIR = ROOT / "addons"
 
-IGNORE = shutil.ignore_patterns("*.bak", "*.pyc", "__pycache__", ".*")
+# 与 package.py 的排除规则对齐：历史备份/历史目录一律不进游戏目录
+IGNORE = shutil.ignore_patterns(
+    "*.bak", "*.orig", "*.pre-*", "_backup_*", "*.pyc", "__pycache__", ".*",
+)
+
+def is_deployable(path: Path) -> bool:
+    """dry-run 预览与 md5 校验共用的判定，避免预览和实复制两套标准。"""
+    name = path.name
+    if name.startswith(".") or name.startswith("_backup_"):
+        return False
+    low = name.lower()
+    if any(low.endswith(s) for s in (".bak", ".orig", ".pyc", ".zip")):
+        return False
+    # .pre-* 是多点文件名（xxx.lua.pre-keyfix），用包含判断而非后缀
+    if ".pre-" in low:
+        return False
+    return True
 
 
 def md5(path: Path) -> str:
@@ -42,7 +59,7 @@ def deploy_one(src: Path, dest_root: Path, dry_run: bool) -> tuple[int, int, lis
 
     if dry_run:
         for f in sorted(src.rglob("*")):
-            if f.is_file() and not f.name.endswith(".bak"):
+            if f.is_file() and is_deployable(f):
                 rel = f.relative_to(src)
                 print(f"   [预览] {src.name}/{rel}")
                 added += 1
@@ -52,9 +69,7 @@ def deploy_one(src: Path, dest_root: Path, dry_run: bool) -> tuple[int, int, lis
     shutil.copytree(src, target, ignore=IGNORE, dirs_exist_ok=True)
 
     for f in sorted(src.rglob("*")):
-        if not f.is_file():
-            continue
-        if f.name.endswith(".bak") or f.name.startswith("."):
+        if not f.is_file() or not is_deployable(f):
             continue
         rel = f.relative_to(src)
         dst = target / rel

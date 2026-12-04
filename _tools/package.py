@@ -49,6 +49,10 @@ def should_include(name: str) -> bool:
     low = name.lower()
     if any(low.endswith(s) for s in EXCLUDE_SUFFIX):
         return False
+    # 历史备份（xxx.lua.pre-keyfix / xxx.pre-xxx.lua）一律不进发布包，
+    # 与 deploy.py 的 is_deployable 规则对齐；白名单可能误放行 .pre- 在中间的名字
+    if ".pre-" in low or low.startswith("_backup_"):
+        return False
     ext = os.path.splitext(low)[1]
     return ext in INCLUDE_EXT or low in INCLUDE_NAME
 
