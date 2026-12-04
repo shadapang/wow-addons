@@ -21,13 +21,30 @@ MIT，见 [LICENSE](LICENSE)。
 | --- | --- | --- | --- | --- |
 | --- | --- | --- | --- |
 | [AutoMountLite](addons/AutoMountLite/README.md) | 正式服 retail | 1.4.0 | 自动上坐骑（功能灵感来自 Dugi 同名模块，独立实现），中英双语界面 + 图形设置面板 | ✅ 可用 |
+| [whrMount](addons/whrMount/) | 无限服 forever | 1.0.0 | 五花肉自动上坐骑：脱战延迟、坐下/游泳/休息/进食/移动/刚下马抑制，ALT-Z 一键临时暂停，图形面板 | ✅ 可用 |
+| [whrRollGuard](addons/whrRollGuard/) | 多版本（含无限服） | 1.0.0 | 掷骰守护：独立挂钩 `!Pig` 掷骰框，只吞已知的 nil 崩溃，可还原，不改第三方源码 | ✅ 可用 |
+| [whrBankFix](addons/whrBankFix/) | 多版本（含无限服） | 1.0.0 | 银行布局修复：把金币框挪到左下角，避开 `!Pig` 快捷存储按钮排，独立补丁 | ✅ 可用 |
+| [whrSuite](addons/whrSuite/) | 无限服 forever | 0.1.0 | 五花肉工具箱：两级导航 + 可插拔模块框架（通用/职业/监控/专业/设置），坐骑页为样板 | 🚧 框架 |
+| [whrBank](addons/whrBank/) | 无限服 forever | 1.0.0 | 五花肉背包整理 | ✅ 可用 |
+| [whrSell](addons/whrSell/) | 无限服 forever | 1.0.0 | 五花肉自动买卖 | ✅ 可用 |
+| [whrFeedPet](addons/whrFeedPet/) | 无限服 forever | 1.0.0 | 五花肉宠物喂食 | ✅ 可用 |
+| [whrAmmo](addons/whrAmmo/) | 无限服 forever | 1.0.0 | 五花肉弹药提醒 | ✅ 可用 |
+| [whrAspect](addons/whrAspect/) | 无限服 forever | 1.1.0 | 五花肉守护提醒 | ✅ 可用 |
+| [whrRange](addons/whrRange/) | 无限服 forever | 1.0.0 | 五花肉射程指示 | ✅ 可用 |
+| [whrXP](addons/whrXP/) | 无限服 forever | 1.0.0 | 五花肉经验监控（含进食充分 buff 三层探测） | ✅ 可用 |
+
+> **无限服插件说明**：`whr*` 系列面向 `_forever_`（Interface 16001 / Midnight 密文规则）。
+> 无限服 ≠ 正式服：`Settings` API、受保护调用、静默吞调用等行为与正式服不同，
+> 开发前先看 [docs/addon-dev-guide.md](docs/addon-dev-guide.md)（正式服 SOP）与
+> [docs/wow-api-pitfalls.md](docs/wow-api-pitfalls.md)，并注意无限服专属铁律以实际验证为准。
 
 ## 目录结构
 
 ```
 wow-addons/
 ├── addons/                 每个插件一个目录（与游戏 AddOns 目录同名）
-│   └── AutoMountLite/
+│   ├── AutoMountLite/      正式服
+│   └── whrMount/ ...       无限服 whr* 系列（共 11 个）
 ├── _tools/                 共享开发工具，新插件直接复用
 │   ├── test_runtime.py     lupa + 全量 WoW API mock，离线跑真实 Lua 代码
 │   ├── check.js            Lua 语法检查

@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: 五花肉宠物喂食（无限服）
+## Title-zhCN: 五花肉宠物喂食（无限服）
+## Notes: Standalone pet feeding shortcut beside the pet portrait. Left-click feeds the selected food, right-click picks food from bags. No !Pig dependency.
+## Author: MSI Wow Plugin
+## Version: 1.0.0
+## SavedVariables: whrFeedPetDB
+## IconTexture: Interface\Icons\INV_Misc_Food_43
+
+whrFeedPet.lua

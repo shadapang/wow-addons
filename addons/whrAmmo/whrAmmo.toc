@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: 五花肉弹药提醒（无限服）
+## Title-zhCN: 五花肉弹药提醒（无限服）
+## Notes: Standalone ammo and thrown-weapon count tip for WoW Forever (Camelot, Interface 16001). Draggable icon shows how many arrows, bullets or throwing weapons you have left, turns yellow under the low threshold and red when you run out, and warns in chat. Works for bows, crossbows, guns and thrown weapons. Commands: /whrammo
+## Author: Pig Plugin
+## Version: 1.0.0
+## SavedVariables: whrAmmoDB
+## IconTexture: Interface\Icons\INV_Ammo_Arrow_02
+
+whrAmmo.lua

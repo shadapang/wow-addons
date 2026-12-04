@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: 五花肉射程指示（无限服）
+## Title-zhCN: 五花肉射程指示（无限服）
+## Notes: Standalone distance readout for your attack target (or focus / mouseover), color coded into too-close / near / shootable / edge / out-of-range bands so a hunter can hold 20 and 35 yards. Uses UnitDistanceSquared when the client answers and falls back to item range-check bands. Commands: /whrrange
+## Author: Pig Plugin
+## Version: 1.0.0
+## SavedVariables: whrRangeDB
+## IconTexture: Interface\Icons\INV_Weapon_Bow_07
+## Category-enUS: Combat
+## X-Forever-API: UnitDistanceSquared, C_Item.IsItemInRange, C_Spell.IsSpellInRange
+
+whrRange.lua

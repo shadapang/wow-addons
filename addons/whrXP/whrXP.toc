@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: 五花肉经验监控（无限服）
+## Title-zhCN: 五花肉经验监控（无限服）
+## Notes: Standalone checker for XP buffs on the Forever client: tent XP, campfire, sleeping bag, XP food, XP potion, rested XP. Shows what you have, how long is left and where to refill it. Three alerts: floating reminder bar, expiry chat warning, login / level-up / instance summary line. No library, no !Pig / GearInsight dependency.
+## Author: Wow Plugin Buddy
+## Version: 1.0.0
+## SavedVariables: whrXPDB
+## IconTexture: Interface\Icons\INV_Misc_Tent
+## Category-enUS: Buffs
+
+whrXP.lua

@@ -1,0 +1,20 @@
+## Interface: 16001, 11507
+## Title: 五花肉工具箱 |cff33ff99whrSuite|r
+## Notes: 五花肉系列插件统一面板：功能总开关 + 各功能页就近设置（框架样板）
+## Author: whr
+## Version: 0.1.0
+## SavedVariables: whrSuiteDB
+## AddonCompartmentFunc: whrSuite_OnAddonCompartmentClick
+
+# 框架（⛔ 顺序不能换：内核 → 功能表 → 模块系统 → 设置渲染 → 面板框架 → 各功能页）
+Core.lua
+Features.lua
+Modules.lua
+Settings.lua
+UI.lua
+# 样板页（自动上坐骑，读写 whrMountDB 原存档键）
+PageMount.lua
+# 其余功能页占位（接入时逐页替换）
+PageStubs.lua
+# 可插拔模块示例（钓鱼：多来源拼装；默认关，测试时打开）
+Modules\Fish_Example.lua

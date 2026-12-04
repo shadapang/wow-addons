@@ -1,0 +1,11 @@
+## Interface: 50504, 38002, 20506, 11509, 16001
+## Title: whrBankFix 银行布局修复
+## Title-zhCN: whrBankFix 银行布局修复
+## Notes: 独立修复无限服银行金币框与 !Pig 快捷存储按钮重叠，不修改第三方文件。
+## Notes-zhCN: 独立修复无限服银行金币框与 !Pig 快捷存储按钮重叠，不修改第三方文件。
+## Author: 五花肉
+## Version: 1.0.0
+## X-Category: Misc
+
+whrBankFix.lua
+whrBankFix_Options.lua

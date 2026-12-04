@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: 五花肉背包整理（无限服）
+## Title-zhCN: 五花肉背包整理（无限服）
+## Notes: Standalone one-click sorter for character bags and bank bags. Merges stacks, groups by item class / subclass, fills filter-flagged bags first and keeps grey junk at the end. No library, no !Pig dependency.
+## Author: Wow Plugin Buddy
+## Version: 1.0.0
+## SavedVariables: whrBankDB
+## IconTexture: Interface\Icons\INV_Misc_Bag_08
+## Category-enUS: Bags
+
+whrBank.lua

@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: 五花肉守护提醒（无限服）
+## Title-zhCN: 五花肉守护提醒（无限服）
+## Notes: Standalone reminder that says so only when your aspect is provably gone. Reads auras directly out of combat; in combat it asks C_Secrets.ShouldSpellAuraBeSecret first and stays silent when the aura is hidden, so "cannot read" never turns into "no aspect". Alerts at pull with no aspect, warns before expiry, and flags Cheetah / Pack daze risk.
+## Author: Wow Plugin Buddy
+## Version: 1.1.0
+## SavedVariables: whrAspectDB
+## SavedVariablesPerCharacter: whrAspectCharDB
+## IconTexture: Interface\Icons\Ability_Hunter_AspectOfTheHawk
+## Category-enUS: Combat
+## AllowLoad: Both
+
+whrAspect.lua

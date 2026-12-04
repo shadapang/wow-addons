@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: 五花肉自动上坐骑（无限服）
+## Title-zhCN: 五花肉自动上坐骑（无限服）
+## Notes: Standalone auto-mount for the Forever server. Fully automatic: once you have been out of combat for 3 seconds it casts your mount by itself, no click needed. Ported the suppression list from AutoMountLite (mounted / casting / dead / pet battle / taxi / vehicle / shapeshift / stealth / in combat / loot frame / cast bar / indoors / moving) but every call goes through pcall plus a secret-value guard, because this client has no GetSpellInfo and C_MountJournal.GetMountIDs may be missing. Mount spell discovery degrades in three steps: GetMountIDs, then GetNumMounts plus GetDisplayedMountInfo, then a spellbook scan, then a hand-picked spell id. Slash command /whrmount.
+## Author: Wow Plugin Buddy
+## Version: 1.0.0
+## SavedVariables: whrMountDB
+## IconTexture: Interface\Icons\Ability_Mount_RidingHorse
+## Category-enUS: Misc
+## AllowLoad: Both
+
+whrMount.lua
+whrMount_Options.lua

@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: 五花肉自动买卖（无限服）
+## Title-zhCN: 五花肉自动买卖（无限服）
+## Notes: Standalone merchant helper - auto-sell grey and white trash plus your sell list, restock recipe reagents from the vendor, one-click drop. No !Pig dependency.
+## Author: Wow Plugin Buddy
+## Version: 1.0.0
+## SavedVariables: whrSellDB
+## IconTexture: Interface\Icons\INV_Misc_Coin_01
+## Category-enUS: Auctions & Trading
+
+whrSell.lua
+whrSellUI.lua
