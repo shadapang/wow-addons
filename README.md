@@ -2,10 +2,12 @@
 
 > 仓库地址：<https://cnb.cool/wuhuarou-2026_799/wow-addons>
 
-魔兽世界插件集合仓（正式服 / retail）。每个插件一个目录，放在 `addons/` 下，
+魔兽世界插件集合仓（正式服 / 无限服 / 怀旧服等）。每个插件一个目录，放在 `addons/` 下，
 和游戏 `Interface/AddOns/` 的目录结构 1:1，可以直接复制或一键部署。
 
-所有插件只调用暴雪官方 API，不模拟按键、不注入、不 hook、不联网。
+这是一个**插件集合仓**，不是某一个插件的专属仓库：`addons/` 下按插件名分目录，
+可同时收录多个插件；新增插件只需加一个目录并在下方列表登记一行。
+原则：不模拟按键、不注入客户端、不联网外传数据。
 
 ## 许可
 
@@ -13,9 +15,12 @@ MIT，见 [LICENSE](LICENSE)。
 
 ## 插件列表
 
-| 插件 | 版本 | 说明 | 状态 |
+收录的插件按客户端版本标注；每个插件一个独立目录，可单独取用。
+
+| 插件 | 适用客户端 | 版本 | 说明 | 状态 |
+| --- | --- | --- | --- | --- |
 | --- | --- | --- | --- |
-| [AutoMountLite](addons/AutoMountLite/README.md) | 1.4.0 | 自动上坐骑（功能灵感来自 Dugi 同名模块，独立实现），中英双语界面 + 图形设置面板 | ✅ 可用 |
+| [AutoMountLite](addons/AutoMountLite/README.md) | 正式服 retail | 1.4.0 | 自动上坐骑（功能灵感来自 Dugi 同名模块，独立实现），中英双语界面 + 图形设置面板 | ✅ 可用 |
 
 ## 目录结构
 
@@ -38,7 +43,7 @@ wow-addons/
 
 ```bash
 python _tools/deploy.py            # 默认部署到 D:\World of Warcraft\_retail_\Interface\AddOns
-python _tools/deploy.py --dest "E:\ Games\..."   # 指定别的 AddOns 目录
+python _tools/deploy.py --dest "D:\World of Warcraft\_forever_\Interface\AddOns"  # 无限服
 python _tools/deploy.py --dry-run                # 只看会同步什么，不真写
 ```
 
@@ -53,7 +58,8 @@ python _tools/deploy.py --dry-run                # 只看会同步什么，不�
 把 `addons/` 里需要的插件文件夹整个复制进：
 
 ```
-<魔兽目录>\_retail_\Interface\AddOns\
+<魔兽目录>\_retail_\Interface\AddOns\      # 正式服
+<魔兽目录>\_forever_\Interface\AddOns\    # 无限服
 ```
 
 然后**完全退出并重启游戏**（新插件要重启客户端才会被扫描到，`/reload` 不够）。
