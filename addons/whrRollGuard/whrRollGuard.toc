@@ -1,4 +1,4 @@
-## Interface: 50504, 38002, 20506, 11509
+## Interface: 50504, 38002, 20506, 11509, 16001
 ## Title: whrRollGuard 掷骰守护
 ## Title-zhCN: whrRollGuard 掷骰守护
 ## Notes: 独立保护 !Pig 掷骰框，静默兜住无限服偶发 nil 崩溃，不修改第三方文件。
