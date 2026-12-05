@@ -1,0 +1,10 @@
+## Interface: 50504, 38002, 20506, 11509, 16001
+## Title: whrQuestieSort 任务按远近排序
+## Title-zhCN: whrQuestieSort 任务按远近排序
+## Notes: 独立补丁：让 Questie 追踪器按距离远近显示任务，防止第三方中文增强包把排序强改回「按区域」。不修改任何第三方文件。
+## Notes-zhCN: 独立补丁：让 Questie 追踪器按距离远近显示任务，防止第三方中文增强包把排序强改回「按区域」。不修改任何第三方文件。
+## Author: 五花肉
+## Version: 1.0.0
+## X-Category: Quest
+
+whrQuestieSort.lua
